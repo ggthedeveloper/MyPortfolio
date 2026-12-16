@@ -165,7 +165,7 @@ MyPortfolio/
 - **Achievements:** Finalist of Smart India Hackathon (SIH)
 - **GitHub:** [@ggthedeveloper](https://github.com/ggthedeveloper)
 - **LinkedIn:** [linkedin.com/in/ggthedeveloper](https://www.linkedin.com/in/ggthedeveloper)
-- **Email:** [ggraipurchor@gmail.com](mailto:ggraipurchor@gmail.com)
+
 
 ---
 
