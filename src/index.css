@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-accent: #34d399;
+}
+
+@layer base {
+  html {
+    background-color: #fafafa;
+    color: #0a0a0a;
+    font-family: var(--font-sans);
+    color-scheme: light;
+    -webkit-font-smoothing: auto;
+  }
+
+  html.dark {
+    background-color: #000000;
+    color: #f5f5f5;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fafafa;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(5, 150, 105, 0.09), transparent 65%);
+  }
+
+  html.dark body {
+    background-color: #000000;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(52, 211, 153, 0.10), transparent 65%);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural grid masked radially */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 55% 40%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 55% 40%, black 20%, transparent 80%);
+}
+
+html.dark .hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Subtle film-grain noise overlay for surface depth */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Web glassmorphism approximation with light & dark support */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(244, 244, 245, 0.94));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .glass-panel {
+  background: linear-gradient(145deg, rgba(18, 18, 22, 0.85), rgba(8, 8, 10, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html.dark .glass-panel {
+    background: #0a0a0c;
+  }
+}

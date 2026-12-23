@@ -1,0 +1,42 @@
+{
+  "name": "gaurav-portfolio",
+  "version": "1.0.0",
+  "description": "> High-performance developer & AI/ML researcher portfolio for **Gaurav Gautam** (Undergraduate Researcher & Software Engineer at SRM University-AP).",
+  "main": "test-all-features.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ggthedeveloper/MyPortfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ggthedeveloper/MyPortfolio/issues"
+  },
+  "homepage": "https://github.com/ggthedeveloper/MyPortfolio#readme",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@types/three": "^0.188.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

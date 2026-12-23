@@ -15,5 +15,7 @@ Thumbs.db
 
 # Node dependencies & temporary profiles
 node_modules/
+dist/
+*.tsbuildinfo
 .npm/
 /tmp/chrome-*
