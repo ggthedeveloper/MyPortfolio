@@ -1,4 +1,4 @@
-import { useState, useRef, type ReactNode } from 'react';
+import { useEffect, useState, useRef, type ReactNode } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -344,6 +344,22 @@ function AnimatedRacingVisual() {
 }
 
 function ProjectCard({ project }: { project: ProjectItem }) {
+  const [expanded, setExpanded] = useState(false);
+  const [isTruncated, setIsTruncated] = useState(false);
+  const descRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const checkTruncation = () => {
+      const el = descRef.current;
+      if (!el || expanded) return;
+      setIsTruncated(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    checkTruncation();
+    window.addEventListener('resize', checkTruncation);
+    return () => window.removeEventListener('resize', checkTruncation);
+  }, [expanded, project.summary]);
+
   return (
     <TiltCard className="h-full">
       <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-neutral-200 bg-white transition-colors hover:border-emerald-600/40 dark:border-white/[0.08] dark:bg-neutral-900/50 dark:hover:border-emerald-400/40">
@@ -379,9 +395,24 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <h3 className="mt-1.5 text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
               {project.title}
             </h3>
-            <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-neutral-700 dark:text-neutral-400">
+            <p
+              ref={descRef}
+              className={`mt-1.5 text-sm leading-snug text-neutral-700 dark:text-neutral-400 ${
+                expanded ? '' : 'line-clamp-2'
+              }`}
+            >
               {project.summary}
             </p>
+            {(isTruncated || expanded) && (
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                aria-expanded={expanded}
+                className="mt-1.5 font-mono text-[11px] font-medium text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
+              >
+                {expanded ? 'Show less' : 'Read more'}
+              </button>
+            )}
           </div>
         </div>
 
