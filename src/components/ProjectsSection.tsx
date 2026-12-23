@@ -479,7 +479,7 @@ export function ProjectsSection() {
 
         <motion.div
           layout={!reduce}
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {filtered.map((project) => (
             <ProjectCard key={project.id} project={project} />
