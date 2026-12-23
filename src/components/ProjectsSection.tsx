@@ -368,7 +368,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             )}
           </div>
 
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                 {project.badge}
@@ -376,31 +376,19 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-500">{project.category}</span>
             </div>
 
-            <h3 className="mt-2.5 text-xl font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
+            <h3 className="mt-1.5 text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
               {project.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-400">
+            <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-neutral-700 dark:text-neutral-400">
               {project.summary}
             </p>
-
-            {/* Key Metrics */}
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.metrics.map((metric) => (
-                <span
-                  key={metric}
-                  className="rounded-lg border border-emerald-600/25 bg-emerald-500/[0.08] px-2.5 py-1 font-mono text-[11px] text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/[0.07] dark:text-emerald-200"
-                >
-                  {metric}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* Footer: Stack & Links */}
-        <div className="border-t border-neutral-200 px-6 py-4 dark:border-white/[0.06]">
+        {/* Footer: Compact Stack & Links */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 px-4 py-3 dark:border-white/[0.06]">
           <div className="flex flex-wrap gap-1.5">
-            {project.stack.slice(0, 5).map((tech) => (
+            {project.stack.slice(0, 3).map((tech) => (
               <span
                 key={tech}
                 className="rounded bg-neutral-100 px-2 py-0.5 font-mono text-[11px] text-neutral-600 dark:bg-white/[0.05] dark:text-neutral-400"
@@ -410,26 +398,26 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             ))}
           </div>
 
-          <div className="mt-4 flex items-center gap-4">
+          <div className="flex items-center gap-3.5">
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-emerald-600 transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
               >
-                <span>Live Demo</span>
-                <ArrowUpRight size={15} weight="bold" />
+                <span>Live</span>
+                <ArrowUpRight size={14} weight="bold" />
               </a>
             )}
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-neutral-700 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-neutral-100"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-neutral-700 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-neutral-100"
             >
-              <GithubLogo size={16} />
-              <span>Source</span>
+              <GithubLogo size={14} />
+              <span>Code</span>
             </a>
           </div>
         </div>
