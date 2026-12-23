@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Code, GitBranch, Medal } from '@phosphor-icons/react';
+import { ArrowsClockwise, ArrowUpRight, Code, GitBranch, Medal } from '@phosphor-icons/react';
 import { LEETCODE_FALLBACK, PROFILE, type ContributionDay } from '../data/portfolioData';
 import { useLiveProfiles } from '../hooks/useLiveProfiles';
 import { SpotlightCard } from './SpotlightCard';
@@ -173,16 +173,36 @@ export function TelemetrySection() {
   return (
     <section id="telemetry" className="border-t border-neutral-200 dark:border-white/[0.08] py-20 sm:py-24">
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="max-w-2xl">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-            Live Profiles
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-100 sm:text-4xl">
-            Coding Profiles &amp; Live Stats.
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-neutral-700 dark:text-neutral-400">
-            Synchronized problem-solving metrics from LeetCode and contribution activity from GitHub.
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+              Live Profiles
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-100 sm:text-4xl">
+              Coding Profiles &amp; Live Stats.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-neutral-700 dark:text-neutral-400">
+              Synchronized problem-solving metrics from LeetCode and contribution activity from GitHub.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={live.refresh}
+            disabled={live.isRefreshing}
+            className="inline-flex w-fit items-center gap-2 self-start rounded-full border border-neutral-300 bg-white px-4 py-2 font-mono text-xs font-medium text-neutral-800 transition-colors hover:border-emerald-600/50 hover:text-emerald-700 disabled:opacity-60 sm:self-auto dark:border-white/15 dark:bg-white/[0.04] dark:text-neutral-200 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
+          >
+            <ArrowsClockwise
+              size={14}
+              className={live.isRefreshing ? 'animate-spin text-emerald-500' : 'text-emerald-500'}
+            />
+            <span>{live.isRefreshing ? 'Syncing...' : 'Sync Live'}</span>
+            {live.lastSyncedAt && (
+              <span className="text-[10px] text-neutral-500 tabular-nums dark:text-neutral-400">
+                {live.lastSyncedAt}
+              </span>
+            )}
+          </button>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
