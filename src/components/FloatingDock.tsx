@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Briefcase, Code, Cpu, FilePdf, Flask, FolderOpen, House, LinkedinLogo } from '@phosphor-icons/react';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE, RESUME_URL } from '../data/portfolioData';
 
 const DOCK_ITEMS = [
   { label: 'Home', href: '#top', icon: House },
@@ -9,7 +9,7 @@ const DOCK_ITEMS = [
   { label: 'Telemetry', href: '#telemetry', icon: Code },
   { label: 'Experience', href: '#experience', icon: Briefcase },
   { label: 'Stack', href: '#stack', icon: Cpu },
-  { label: 'Resume', href: '/Gaurav_Gautam_Resume.pdf', icon: FilePdf, external: true },
+  { label: 'Resume', href: RESUME_URL, icon: FilePdf, external: true },
   { label: 'LinkedIn', href: PROFILE.links.linkedin, icon: LinkedinLogo, external: true },
 ];
 

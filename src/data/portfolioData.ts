@@ -33,6 +33,10 @@ export interface PruningBenchmark {
   delta: string;
 }
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+export const RESUME_URL = asset('Gaurav_Gautam_Resume.pdf');
+
 export const PROFILE = {
   name: 'Gaurav Gautam',
   handle: 'ggthedeveloper',
@@ -43,7 +47,7 @@ export const PROFILE = {
   email: 'ggraipurchor@gmail.com',
   phone: '+91-6205385753',
   location: 'Amaravati, Andhra Pradesh, India',
-  avatar: '/images/gaurav.jpg',
+  avatar: asset('images/gaurav.jpg'),
   links: {
     github: 'https://github.com/ggthedeveloper',
     leetcode: 'https://leetcode.com/u/ggthedeveloper/',
@@ -127,7 +131,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ['Hybrid FTS5 + Vector RRF', 'Strict Citation Guardrails', 'EN / HI / Hinglish Exports'],
     stack: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'SQLite FTS5', 'NumPy'],
     githubUrl: 'https://github.com/ggthedeveloper/TakeNotes',
-    image: '/images/projects/takenotes-hero.png',
+    image: asset('images/projects/takenotes-hero.png'),
     featured: true,
   },
   {
@@ -141,7 +145,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ['393 Automated Tests', 'Hash-Verified Tool Guard', 'Voice + Gesture Control'],
     stack: ['TypeScript', 'React', 'Node.js', 'Express', 'Vite', 'Ollama', 'Vitest'],
     githubUrl: 'https://github.com/ggthedeveloper/TEJVION-AI',
-    image: '/images/projects/tejvion-hero.png',
+    image: asset('images/projects/tejvion-hero.png'),
     featured: true,
   },
   {
@@ -156,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python', 'PyTorch', 'FastAPI', 'React 19', 'TypeScript', 'Tailwind CSS'],
     githubUrl: 'https://github.com/ggthedeveloper/VarshaPurvanumanAI',
     demoUrl: 'https://varsha-purvanuman-ai.vercel.app/',
-    image: '/images/projects/varsha-hero.png',
+    image: asset('images/projects/varsha-hero.png'),
     featured: true,
   },
   {
@@ -170,7 +174,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ['810 Grid Cells (500 m)', 'Calibrated XGBoost + SHAP', '18 Automated Tests'],
     stack: ['Python', 'XGBoost', 'TreeSHAP', 'FastAPI', 'Next.js', 'TypeScript', 'Docker'],
     githubUrl: 'https://github.com/ggthedeveloper/DrainSenseAI',
-    image: '/images/projects/drainsense-hero.png',
+    image: asset('images/projects/drainsense-hero.png'),
     featured: true,
   },
   {
@@ -185,7 +189,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python', 'Scikit-Learn', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS'],
     githubUrl: 'https://github.com/ggthedeveloper/RailSamanvayAI',
     demoUrl: 'https://rail-samanvay-ai.vercel.app/',
-    image: '/images/projects/railsamanvay-hero.jpg',
+    image: asset('images/projects/railsamanvay-hero.jpg'),
     featured: false,
   },
   {
@@ -200,7 +204,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python', 'Flask', 'OSMnx', 'NetworkX', 'Folium', 'OpenStreetMap'],
     githubUrl: 'https://github.com/ggthedeveloper/Smart-Route-Finder',
     demoUrl: 'https://smart-route-finder-n52n.onrender.com/',
-    image: '/images/projects/smartroute-hero.png',
+    image: asset('images/projects/smartroute-hero.png'),
     featured: false,
   },
   {
@@ -215,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['JavaScript', 'Three.js', 'WebGL', 'HTML5 Canvas', 'Web Audio API'],
     githubUrl: 'https://github.com/ggthedeveloper/Space-Shooter-3D',
     demoUrl: 'https://ggthedeveloper.github.io/Space-Shooter-3D/',
-    image: '/images/projects/spaceshooter-hero.png',
+    image: asset('images/projects/spaceshooter-hero.png'),
     featured: false,
   },
   {
@@ -230,7 +234,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['JavaScript', 'Three.js', 'WebGL', 'CSS'],
     githubUrl: 'https://github.com/ggthedeveloper/Car-Racing-3D',
     demoUrl: 'https://car-racing-3-d.vercel.app',
-    image: '/images/projects/carracing-hero.png',
+    image: asset('images/projects/carracing-hero.png'),
     featured: false,
   },
 ];

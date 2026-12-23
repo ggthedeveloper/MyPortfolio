@@ -21,7 +21,7 @@ import {
 import { MagneticButton } from './MagneticButton';
 import { InteractiveTerminal } from './InteractiveTerminal';
 import { ParticleField } from './ParticleField';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE, RESUME_URL } from '../data/portfolioData';
 import { useLiveProfiles } from '../hooks/useLiveProfiles';
 
 const PRUNING_MODES = [
@@ -256,7 +256,7 @@ export function HeroSection() {
             </MagneticButton>
 
             <MagneticButton
-              href="/Gaurav_Gautam_Resume.pdf"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-600/35 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-700 transition-colors hover:border-emerald-600/60 hover:bg-emerald-500/15 dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300 dark:hover:border-emerald-400/70 dark:hover:bg-emerald-400/20"

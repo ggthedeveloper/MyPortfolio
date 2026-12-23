@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Copy, MagnifyingGlass, X } from '@phosphor-icons/react';
-import { PROFILE, PROJECTS } from '../data/portfolioData';
+import { PROFILE, PROJECTS, RESUME_URL } from '../data/portfolioData';
 import { useLiveProfiles } from '../hooks/useLiveProfiles';
 
 interface CommandPaletteProps {
@@ -42,7 +42,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       id: 'resume',
       label: 'Open Resume (PDF)',
       tag: 'Document',
-      onSelect: () => window.open('/Gaurav_Gautam_Resume.pdf', '_blank', 'noopener,noreferrer'),
+      onSelect: () => window.open(RESUME_URL, '_blank', 'noopener,noreferrer'),
     },
     {
       id: 'github',

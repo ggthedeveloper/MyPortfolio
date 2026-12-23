@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { TerminalWindow } from '@phosphor-icons/react';
-import { LEETCODE_FALLBACK, PROFILE } from '../data/portfolioData';
+import { LEETCODE_FALLBACK, PROFILE, RESUME_URL } from '../data/portfolioData';
 import { useLiveProfiles } from '../hooks/useLiveProfiles';
 
 interface TerminalLine {
@@ -64,7 +64,7 @@ export function InteractiveTerminal() {
       return;
     }
     if (cmd === 'resume') {
-      window.open('/Gaurav_Gautam_Resume.pdf', '_blank', 'noopener,noreferrer');
+      window.open(RESUME_URL, '_blank', 'noopener,noreferrer');
       setHistory((prev) => [
         ...prev,
         { id: Date.now(), cmd, output: ['Opening Gaurav_Gautam_Resume.pdf in a new tab...'] },

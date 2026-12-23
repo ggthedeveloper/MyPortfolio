@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Command, ArrowUpRight, List, Moon, Sun, X } from '@phosphor-icons/react';
+import { RESUME_URL } from '../data/portfolioData';
 
 interface NavbarProps {
   onOpenPalette: () => void;
@@ -42,7 +43,7 @@ export function Navbar({ onOpenPalette, theme, onToggleTheme }: NavbarProps) {
             </a>
           ))}
           <a
-            href="/Gaurav_Gautam_Resume.pdf"
+            href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="whitespace-nowrap text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-700 dark:font-medium dark:text-emerald-400 dark:hover:text-emerald-300"
@@ -115,7 +116,7 @@ export function Navbar({ onOpenPalette, theme, onToggleTheme }: NavbarProps) {
               </a>
             ))}
             <a
-              href="/Gaurav_Gautam_Resume.pdf"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
