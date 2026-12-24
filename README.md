@@ -11,7 +11,7 @@
 
 **Interactive AI/ML Research & Full-Stack Engineering portfolio built with React 19, TypeScript, Tailwind CSS v4, Motion, and Vite.**
 
-[Live Portfolio](https://ggthedeveloper.github.io/MyPortfolio/) · [Projects](#-featured-projects) · [Tech Stack](#-tech-stack) · [Local Setup](#-local-development)
+[Live Portfolio](https://ggthedeveloper.github.io/MyPortfolio/) · [Projects](#featured-projects) · [Tech Stack](#tech-stack) · [Local Setup](#local-development)
 
 <br/>
 
