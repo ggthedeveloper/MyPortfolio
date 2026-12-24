@@ -74,7 +74,7 @@ export function ResearchSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200/[0.08] pb-4">
               <div className="flex items-center gap-2.5">
-                <Flask size={18} className="text-emerald-700 dark:text-emerald-400" />
+                <Flask size={18} className="text-amber-700 dark:text-amber-400" />
                 <span className="font-mono text-xs font-medium text-neutral-900 dark:text-neutral-200">{data.model}</span>
               </div>
 
@@ -86,7 +86,7 @@ export function ResearchSection() {
                     onClick={() => setSelectedDataset(ds)}
                     className={`rounded-md px-3 py-1 font-mono text-xs transition-colors ${
                       selectedDataset === ds
-                        ? 'bg-emerald-600 font-semibold text-white dark:bg-emerald-400 dark:text-neutral-950'
+                        ? 'bg-amber-600 font-semibold text-white dark:bg-amber-400 dark:text-neutral-950'
                         : 'text-neutral-700 dark:text-neutral-400 hover:text-neutral-950 dark:text-neutral-100'
                     }`}
                   >
@@ -105,7 +105,7 @@ export function ResearchSection() {
               </div>
               <div className="rounded-xl border border-neutral-200 dark:border-neutral-200 dark:border-white/[0.08] bg-neutral-50 dark:bg-white/[0.02] p-4">
                 <p className="font-mono text-[11px] text-neutral-600 dark:text-neutral-600 dark:text-neutral-500">50% Pruned</p>
-                <p className="mt-1.5 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                <p className="mt-1.5 font-mono text-xl font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
                   {data.pruned50}
                 </p>
               </div>
@@ -117,13 +117,13 @@ export function ResearchSection() {
               </div>
               <div className="rounded-xl border border-neutral-200 dark:border-neutral-200 dark:border-white/[0.08] bg-neutral-50 dark:bg-white/[0.02] p-4">
                 <p className="font-mono text-[11px] text-neutral-600 dark:text-neutral-600 dark:text-neutral-500">Speedup</p>
-                <p className="mt-1.5 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                <p className="mt-1.5 font-mono text-xl font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
                   {data.speedup50}
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 rounded-lg border border-emerald-600/25 dark:border-emerald-400/20 bg-emerald-500/[0.08] dark:bg-emerald-400/[0.05] px-4 py-3 font-mono text-xs leading-relaxed text-emerald-800 dark:text-emerald-200">
+            <p className="mt-5 rounded-lg border border-amber-600/25 dark:border-amber-400/20 bg-amber-500/[0.08] dark:bg-amber-400/[0.05] px-4 py-3 font-mono text-xs leading-relaxed text-amber-800 dark:text-amber-200">
               {data.highlight75 ??
                 'At 50% pruning ratio, BERT-base stayed within 1.14 accuracy points across SST-2, QNLI, and AG News with 1.19x to 1.57x faster inference.'}
             </p>
@@ -136,10 +136,10 @@ export function ResearchSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="rounded-xl border border-neutral-200/[0.10] bg-white dark:bg-neutral-900/50 p-6"
+              className="glass-panel rounded-3xl p-6"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-700 dark:text-emerald-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-400/10 text-amber-700 dark:text-amber-400">
                   <Gauge size={20} />
                 </span>
                 <div>
@@ -158,10 +158,10 @@ export function ResearchSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="rounded-xl border border-neutral-200/[0.10] bg-white dark:bg-neutral-900/50 p-6"
+              className="glass-panel rounded-3xl p-6"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-700 dark:text-emerald-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-400/10 text-amber-700 dark:text-amber-400">
                   <Cpu size={20} />
                 </span>
                 <div>

@@ -62,7 +62,7 @@ export function ParticleField() {
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains('dark');
-      const nodeColor = isDark ? 'rgba(52, 211, 153, 0.55)' : 'rgba(5, 150, 105, 0.42)';
+      const nodeColor = isDark ? 'rgba(255, 200, 61, 0.55)' : 'rgba(168, 116, 0, 0.42)';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -98,8 +98,8 @@ export function ParticleField() {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle = isDark
-              ? `rgba(52, 211, 153, ${alpha})`
-              : `rgba(5, 150, 105, ${alpha})`;
+              ? `rgba(255, 200, 61, ${alpha})`
+              : `rgba(168, 116, 0, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -112,8 +112,8 @@ export function ParticleField() {
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.strokeStyle = isDark
-            ? `rgba(52, 211, 153, ${alpha})`
-            : `rgba(5, 150, 105, ${alpha})`;
+            ? `rgba(255, 200, 61, ${alpha})`
+            : `rgba(168, 116, 0, ${alpha})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

@@ -1,12 +1,11 @@
-import { useState, useRef, useEffect } from 'react';
-import { TerminalWindow } from '@phosphor-icons/react';
+import { useState, useRef, useEffect, type ReactNode } from 'react';
 import { LEETCODE_FALLBACK, PROFILE, RESUME_URL } from '../data/portfolioData';
 import { useLiveProfiles } from '../hooks/useLiveProfiles';
 
 interface TerminalLine {
   id: number;
   cmd?: string;
-  output: string[];
+  output: ReactNode[];
 }
 
 export function InteractiveTerminal() {
@@ -17,8 +16,20 @@ export function InteractiveTerminal() {
       id: 1,
       cmd: 'whoami',
       output: [
-        `${PROFILE.name} (${PROFILE.handle}) · B.Tech CSE @ SRM-AP (9.49 CGPA)`,
-        'Ex-ML/DL Research Intern @ IIT Bhubaneswar · Coding Club Convenor',
+        <span key="w1">
+          <span className="font-semibold text-[#4ec9b0]">{PROFILE.name}</span>{' '}
+          <span className="text-[#858585]">({PROFILE.handle})</span>{' '}
+          <span className="text-[#c586c0]">·</span>{' '}
+          <span className="text-[#9cdcfe]">B.Tech CSE @ SRM-AP</span>{' '}
+          <span className="text-[#b5cea8]">(9.49 CGPA)</span>
+        </span>,
+        <span key="w2">
+          <span className="text-[#dcdcaa]">Ex-ML/DL Research Intern</span>{' '}
+          <span className="text-[#858585]">@</span>{' '}
+          <span className="text-[#ce9178]">IIT Bhubaneswar</span>{' '}
+          <span className="text-[#c586c0]">·</span>{' '}
+          <span className="text-[#d4d4d4]">Coding Club Convenor</span>
+        </span>,
       ],
     },
   ]);
@@ -30,29 +41,119 @@ export function InteractiveTerminal() {
     }
   }, [history]);
 
-  const commands: Record<string, () => string[]> = {
-    help: () => ['Commands: whoami, pruning, projects, leetcode, github, resume, clear'],
+  const commands: Record<string, () => ReactNode[]> = {
+    help: () => [
+      <span key="h1">
+        <span className="text-[#569cd6]">commands:</span>{' '}
+        <span className="text-[#dcdcaa]">whoami</span>,{' '}
+        <span className="text-[#dcdcaa]">pruning</span>,{' '}
+        <span className="text-[#dcdcaa]">projects</span>,{' '}
+        <span className="text-[#dcdcaa]">leetcode</span>,{' '}
+        <span className="text-[#dcdcaa]">github</span>,{' '}
+        <span className="text-[#dcdcaa]">resume</span>,{' '}
+        <span className="text-[#dcdcaa]">clear</span>
+      </span>,
+    ],
     whoami: () => [
-      `${PROFILE.name} (${PROFILE.handle}) · B.Tech CSE @ SRM-AP (9.49 CGPA)`,
-      'Ex-ML/DL Research Intern @ IIT Bhubaneswar · Coding Club Convenor',
+      <span key="w1">
+        <span className="font-semibold text-[#4ec9b0]">{PROFILE.name}</span>{' '}
+        <span className="text-[#858585]">({PROFILE.handle})</span>{' '}
+        <span className="text-[#c586c0]">·</span>{' '}
+        <span className="text-[#9cdcfe]">B.Tech CSE @ SRM-AP</span>{' '}
+        <span className="text-[#b5cea8]">(9.49 CGPA)</span>
+      </span>,
+      <span key="w2">
+        <span className="text-[#dcdcaa]">Ex-ML/DL Research Intern</span>{' '}
+        <span className="text-[#858585]">@</span>{' '}
+        <span className="text-[#ce9178]">IIT Bhubaneswar</span>{' '}
+        <span className="text-[#c586c0]">·</span>{' '}
+        <span className="text-[#d4d4d4]">Coding Club Convenor</span>
+      </span>,
     ],
     pruning: () => [
-      'CoFi Structured Pruning (IIT Bhubaneswar):',
-      '  50% sparsity -> within 1.14 pts acc (1.19-1.57x speedup)',
-      '  75% sparsity -> 3.8x compression, 1.89x speedup on SST-2 (91.06%)',
+      <span key="p0" className="font-semibold text-[#c586c0]">
+        CoFi Structured Pruning (IIT Bhubaneswar):
+      </span>,
+      <span key="p1">
+        {'  '}
+        <span className="text-[#b5cea8]">50%</span>{' '}
+        <span className="text-[#9cdcfe]">sparsity</span>{' '}
+        <span className="text-[#858585]">→</span>{' '}
+        <span className="text-[#d4d4d4]">within</span>{' '}
+        <span className="text-[#b5cea8]">1.14 pts</span>{' '}
+        <span className="text-[#d4d4d4]">acc</span>{' '}
+        <span className="text-[#4ec9b0]">(1.19–1.57× speedup)</span>
+      </span>,
+      <span key="p2">
+        {'  '}
+        <span className="text-[#b5cea8]">75%</span>{' '}
+        <span className="text-[#9cdcfe]">sparsity</span>{' '}
+        <span className="text-[#858585]">→</span>{' '}
+        <span className="text-[#ffc83d]">3.8× compression</span>,{' '}
+        <span className="text-[#4ec9b0]">1.89× speedup</span>{' '}
+        <span className="text-[#d4d4d4]">on SST-2</span>{' '}
+        <span className="text-[#b5cea8]">(91.06%)</span>
+      </span>,
     ],
     projects: () => [
-      '01. TakeNotes         - Hybrid FTS5 + Vector RRF study workspace',
-      '02. TEJVION AI        - Voice + gesture AI assistant (393 tests)',
-      '03. VarshaPurvanuman  - SIH26080 rainfall ML (-11.7% RMSE, -64.8% bias)',
-      '04. DrainSense AI     - 810-cell urban flood early warning (XGBoost)',
+      <span key="pr1">
+        <span className="text-[#569cd6]">01.</span>{' '}
+        <span className="font-semibold text-[#dcdcaa]">TakeNotes</span>{' '}
+        <span className="text-[#858585]">-</span>{' '}
+        <span className="text-[#d4d4d4]">Hybrid FTS5 + Vector RRF study workspace</span>
+      </span>,
+      <span key="pr2">
+        <span className="text-[#569cd6]">02.</span>{' '}
+        <span className="font-semibold text-[#dcdcaa]">TEJVION AI</span>{' '}
+        <span className="text-[#858585]">-</span>{' '}
+        <span className="text-[#d4d4d4]">Voice + gesture AI assistant</span>{' '}
+        <span className="text-[#b5cea8]">(393 tests)</span>
+      </span>,
+      <span key="pr3">
+        <span className="text-[#569cd6]">03.</span>{' '}
+        <span className="font-semibold text-[#dcdcaa]">VarshaPurvanuman</span>{' '}
+        <span className="text-[#858585]">-</span>{' '}
+        <span className="text-[#d4d4d4]">SIH26080 rainfall ML</span>{' '}
+        <span className="text-[#4ec9b0]">(-11.7% RMSE, -64.8% bias)</span>
+      </span>,
+      <span key="pr4">
+        <span className="text-[#569cd6]">04.</span>{' '}
+        <span className="font-semibold text-[#dcdcaa]">DrainSense AI</span>{' '}
+        <span className="text-[#858585]">-</span>{' '}
+        <span className="text-[#d4d4d4]">810-cell urban flood early warning</span>{' '}
+        <span className="text-[#ce9178]">(XGBoost)</span>
+      </span>,
     ],
     leetcode: () => [
-      `LeetCode (${LEETCODE_FALLBACK.username}): ${live.totalSolved} solved (E:${live.easy} M:${live.medium} H:${live.hard})`,
-      `  Profile Rank: #${live.ranking.toLocaleString()} · Max Streak: ${live.lcStreak}d`,
+      <span key="l1">
+        <span className="font-semibold text-[#ffc83d]">LeetCode</span>{' '}
+        <span className="text-[#858585]">({LEETCODE_FALLBACK.username}):</span>{' '}
+        <span className="font-semibold text-[#b5cea8]">{live.totalSolved} solved</span>{' '}
+        <span className="text-[#858585]">(</span>
+        <span className="text-[#4ec9b0]">E:{live.easy}</span>{' '}
+        <span className="text-[#dcdcaa]">M:{live.medium}</span>{' '}
+        <span className="text-[#f48771]">H:{live.hard}</span>
+        <span className="text-[#858585]">)</span>
+      </span>,
+      <span key="l2">
+        {'  '}
+        <span className="text-[#9cdcfe]">Rank:</span>{' '}
+        <span className="text-[#d4d4d4]">#{live.ranking.toLocaleString()}</span>{' '}
+        <span className="text-[#858585]">·</span>{' '}
+        <span className="text-[#9cdcfe]">Max Streak:</span>{' '}
+        <span className="text-[#b5cea8]">{live.lcStreak}d</span>
+      </span>,
     ],
     github: () => [
-      `GitHub (${PROFILE.handle}): ${live.repoCount} public repos · ${live.totalLastYear} contributions (1y)`,
+      <span key="g1">
+        <span className="font-semibold text-[#c586c0]">GitHub</span>{' '}
+        <span className="text-[#858585]">({PROFILE.handle}):</span>{' '}
+        <span className="text-[#b5cea8]">{live.repoCount}</span>{' '}
+        <span className="text-[#d4d4d4]">public repos</span>{' '}
+        <span className="text-[#858585]">·</span>{' '}
+        <span className="text-[#4ec9b0]">{live.totalLastYear}</span>{' '}
+        <span className="text-[#d4d4d4]">contributions (1y)</span>
+      </span>,
     ],
   };
 
@@ -67,12 +168,26 @@ export function InteractiveTerminal() {
       window.open(RESUME_URL, '_blank', 'noopener,noreferrer');
       setHistory((prev) => [
         ...prev,
-        { id: Date.now(), cmd, output: ['Opening Gaurav_Gautam_Resume.pdf in a new tab...'] },
+        {
+          id: Date.now(),
+          cmd,
+          output: [
+            <span key="r1" className="text-[#4ec9b0]">
+              Opening Gaurav_Gautam_Resume.pdf in a new tab...
+            </span>,
+          ],
+        },
       ]);
       return;
     }
     const handler = commands[cmd];
-    const output = handler ? handler() : [`zsh: command not found: ${cmd}. Try "help".`];
+    const output = handler
+      ? handler()
+      : [
+          <span key="err" className="text-[#f48771]">
+            zsh: command not found: <span className="font-semibold">{cmd}</span>. Try &quot;help&quot;.
+          </span>,
+        ];
     setHistory((prev) => [...prev.slice(-4), { id: Date.now(), cmd, output }]);
   };
 
@@ -83,20 +198,29 @@ export function InteractiveTerminal() {
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white font-mono text-xs shadow-sm dark:border-white/[0.12] dark:bg-[#090b0e] dark:shadow-2xl">
-      {/* Terminal Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-100 px-4 py-2.5 dark:border-white/[0.08] dark:bg-neutral-950">
-        <div className="flex items-center gap-2 text-neutral-700 dark:text-neutral-300">
-          <TerminalWindow size={15} className="text-emerald-600 dark:text-emerald-400" />
-          <span className="font-medium">zsh · gaurav@portfolio:~</span>
+    <div className="overflow-hidden rounded-2xl border border-amber-900/20 bg-[#1e1e1e] font-mono text-xs shadow-[0_20px_50px_rgba(0,0,0,0.45)] dark:border-amber-400/25">
+      {/* macOS + VS Code Title Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#252526] px-3.5 py-2.5">
+        <div className="flex items-center gap-3">
+          {/* macOS Traffic Lights */}
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
+            <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
+            <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
+          </div>
+          <span className="text-[11px] font-medium text-[#cccccc]">
+            zsh — <span className="text-[#4ec9b0]">gaurav@MacBook</span>:
+            <span className="text-[#569cd6]">~/portfolio</span>
+          </span>
         </div>
+
         <div className="flex flex-wrap gap-1.5">
           {['pruning', 'projects', 'leetcode', 'help'].map((quick) => (
             <button
               key={quick}
               type="button"
               onClick={() => runCommand(quick)}
-              className="rounded-md border border-neutral-300 bg-white px-2 py-0.5 text-[10px] font-medium text-neutral-700 transition-colors hover:border-emerald-600/50 hover:text-emerald-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-neutral-300 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
+              className="rounded-md border border-white/10 bg-[#2d2d2d] px-2 py-0.5 text-[10px] font-medium text-[#cccccc] transition-colors hover:border-[#ffc83d]/50 hover:text-[#ffc83d]"
             >
               {quick}
             </button>
@@ -104,13 +228,13 @@ export function InteractiveTerminal() {
         </div>
       </div>
 
-      {/* Output Area */}
+      {/* VS Code Integrated Terminal Output */}
       <div
         ref={scrollRef}
-        className="h-36 space-y-2.5 overflow-y-auto bg-white px-4 py-3 dark:bg-[#07090c]"
+        className="h-36 space-y-2.5 overflow-y-auto bg-[#1e1e1e] px-4 py-3 text-[#d4d4d4]"
       >
         {history.length === 0 ? (
-          <p className="text-neutral-400 dark:text-neutral-500">
+          <p className="text-[#858585]">
             Terminal cleared. Type &quot;help&quot; or click a command above.
           </p>
         ) : (
@@ -118,20 +242,15 @@ export function InteractiveTerminal() {
             <div key={entry.id} className="space-y-1">
               {entry.cmd && (
                 <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                    gaurav@dev
-                  </span>
-                  <span className="text-neutral-400 dark:text-neutral-500">:~$</span>
-                  <span className="font-medium text-neutral-900 dark:text-neutral-100">
-                    {entry.cmd}
-                  </span>
+                  <span className="font-semibold text-[#4ec9b0]">gaurav</span>
+                  <span className="text-[#858585]">:</span>
+                  <span className="text-[#569cd6]">~/portfolio</span>
+                  <span className="text-[#ffc83d]">❯</span>
+                  <span className="font-medium text-[#dcdcaa]">{entry.cmd}</span>
                 </div>
               )}
               {entry.output.map((line, i) => (
-                <p
-                  key={i}
-                  className="whitespace-pre-wrap leading-relaxed text-neutral-700 dark:text-neutral-300"
-                >
+                <p key={i} className="whitespace-pre-wrap leading-relaxed">
                   {line}
                 </p>
               ))}
@@ -140,20 +259,22 @@ export function InteractiveTerminal() {
         )}
       </div>
 
-      {/* Input Prompt */}
+      {/* VS Code Terminal Input Prompt */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-1.5 border-t border-neutral-200 bg-neutral-50 px-4 py-2.5 dark:border-white/[0.08] dark:bg-neutral-950"
+        className="flex items-center gap-1.5 border-t border-white/[0.08] bg-[#181818] px-4 py-2.5"
       >
-        <span className="font-semibold text-emerald-700 dark:text-emerald-400">gaurav@dev</span>
-        <span className="text-neutral-400 dark:text-neutral-500">:~$</span>
+        <span className="font-semibold text-[#4ec9b0]">gaurav</span>
+        <span className="text-[#858585]">:</span>
+        <span className="text-[#569cd6]">~/portfolio</span>
+        <span className="text-[#ffc83d]">❯</span>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="type a command (e.g. pruning, projects)..."
           aria-label="Interactive portfolio terminal"
-          className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-500 focus:outline-none dark:text-neutral-100 dark:placeholder:text-neutral-500"
+          className="w-full bg-transparent text-[#dcdcaa] placeholder:text-[#6a6a6a] focus:outline-none"
         />
       </form>
     </div>

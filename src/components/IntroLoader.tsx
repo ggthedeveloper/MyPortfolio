@@ -54,22 +54,26 @@ export function IntroLoader() {
           onClick={dismiss}
           role="dialog"
           aria-label="Portfolio intro animation"
-          className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-black px-4 text-center"
+          className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-[#0d0a05] px-4 text-center"
         >
-          {/* Ambient Emerald Aura */}
+          {/* Ambient Golden Aura */}
           <div
-            className="pointer-events-none absolute h-72 w-72 rounded-full bg-emerald-500/15 blur-[110px]"
+            className="pointer-events-none absolute h-72 w-72 rounded-full bg-amber-500/20 blur-[110px]"
             aria-hidden="true"
           />
 
-          {/* Monogram Badge */}
+          {/* 3D Cartoon Avatar Badge (replacing GG) */}
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={{ scale: 0.78, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-400/10 font-mono text-lg font-bold text-emerald-300 shadow-[0_0_30px_rgba(52,211,153,0.22)]"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mb-6 rounded-full bg-gradient-to-br from-[#ffe08a] via-[#ffc83d] to-[#8a5a00] p-[2.5px] shadow-[0_0_36px_rgba(255,200,61,0.38)]"
           >
-            GG
+            <img
+              src={`${import.meta.env.BASE_URL}images/gaurav-avatar.jpg`}
+              alt="Gaurav Gautam avatar"
+              className="h-24 w-24 rounded-full object-cover object-top sm:h-28 sm:w-28"
+            />
           </motion.div>
 
           {/* Staggered Kinetic Name Reveal */}
@@ -86,7 +90,7 @@ export function IntroLoader() {
                 </motion.span>
               ))}
             </div>
-            <div className="flex items-center gap-1 text-emerald-400 sm:gap-1.5">
+            <div className="flex items-center gap-1 text-amber-400 sm:gap-1.5">
               {LAST_NAME.map((char, idx) => (
                 <motion.span
                   key={`l-${idx}`}
@@ -113,11 +117,11 @@ export function IntroLoader() {
           <div className="mt-8 w-52 sm:w-64">
             <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-neutral-500">
               <span>INITIALIZING PORTFOLIO</span>
-              <span className="text-emerald-400 tabular-nums">{progress}%</span>
+              <span className="text-amber-400 tabular-nums">{progress}%</span>
             </div>
             <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
+                className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>

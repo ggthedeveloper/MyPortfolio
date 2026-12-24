@@ -34,7 +34,7 @@ export function FloatingDock() {
               title={item.label}
               whileHover={reduce ? undefined : { y: -4, scale: 1.15 }}
               transition={{ type: 'spring', stiffness: 360, damping: 20 }}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-emerald-500/15 hover:text-emerald-700 dark:text-neutral-300 dark:hover:bg-emerald-400/15 dark:hover:text-emerald-300"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-amber-500/15 hover:text-amber-700 dark:text-neutral-300 dark:hover:bg-amber-400/15 dark:hover:text-amber-300"
             >
               <Icon size={18} weight="regular" />
             </motion.a>

@@ -142,7 +142,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       action.onSelect();
                       if (action.id !== 'copy-email') onClose();
                     }}
-                    className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-neutral-900 dark:text-neutral-200 transition-colors hover:bg-emerald-400/10 hover:text-emerald-700 dark:text-emerald-300"
+                    className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-neutral-900 dark:text-neutral-200 transition-colors hover:bg-amber-400/10 hover:text-amber-700 dark:text-amber-300"
                   >
                     <span className="truncate">{action.label}</span>
                     <span className="flex shrink-0 items-center gap-1 font-mono text-[11px] text-neutral-600 dark:text-neutral-600 dark:text-neutral-500">

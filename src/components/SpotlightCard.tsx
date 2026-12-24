@@ -11,7 +11,7 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
   const mouseX = useMotionValue(-999);
   const mouseY = useMotionValue(-999);
 
-  const background = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(52, 211, 153, 0.14), transparent 70%)`;
+  const background = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(255, 200, 61, 0.16), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduce) return;

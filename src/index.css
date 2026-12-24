@@ -1,101 +1,263 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@import "@fontsource/space-grotesk/400.css";
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/600.css";
-@import "@fontsource/space-grotesk/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
 @theme {
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-accent: #34d399;
+  --color-accent: #ffc83d;
 }
 
 @layer base {
   html {
-    background-color: #fafafa;
-    color: #0a0a0a;
+    background-color: #fbf5e6;
+    color: #241a05;
     font-family: var(--font-sans);
     color-scheme: light;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     -webkit-font-smoothing: auto;
   }
 
   html.dark {
-    background-color: #000000;
-    color: #f5f5f5;
+    background-color: #0d0a05;
+    color: #f6f5ff;
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #fafafa;
-    background-image:
-      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(5, 150, 105, 0.09), transparent 65%);
+    background-color: #fbf5e6;
+    color: #241a05;
+    line-height: 1.7;
   }
 
   html.dark body {
-    background-color: #000000;
-    background-image:
-      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(52, 211, 153, 0.10), transparent 65%);
+    background-color: #0d0a05;
+    color: #f6f5ff;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #6b4700;
+    outline-offset: 3px;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible {
+    outline-color: #ffd76a;
+  }
 }
 
-/* Subtle architectural grid masked radially */
-.hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 55% 40%, black 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 55% 40%, black 20%, transparent 80%);
+/* Drifting amber/gold ambient orbs from ndex(4) */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-html.dark .hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+.bg-orbs i {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.42;
+  will-change: transform;
+  animation: drift 14s ease-in-out infinite alternate;
 }
 
-/* Subtle film-grain noise overlay for surface depth */
+html.dark .bg-orbs i {
+  opacity: 0.72;
+}
+
+.bg-orbs i:nth-child(2n) {
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+
+.bg-orbs i:nth-child(1) {
+  width: 46vmax;
+  height: 46vmax;
+  left: -12vmax;
+  top: -10vmax;
+  background: linear-gradient(140deg, #d4891a, #4a2c00);
+}
+
+.bg-orbs i:nth-child(2) {
+  width: 24vmax;
+  height: 24vmax;
+  right: 4vw;
+  top: 12vh;
+  background: linear-gradient(160deg, #ffe08a, #8a5a00);
+}
+
+.bg-orbs i:nth-child(3) {
+  width: 34vmax;
+  height: 34vmax;
+  right: -8vmax;
+  bottom: -12vmax;
+  background: linear-gradient(200deg, #ffc83d, #7a4a00);
+}
+
+.bg-orbs i:nth-child(4) {
+  width: 14vmax;
+  height: 14vmax;
+  left: 18vw;
+  bottom: 8vh;
+  background: #ffd76a;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vw, 8vh) scale(1.15);
+  }
+}
+
+/* Metallic gold animated hero title */
+.gold-shine {
+  background: linear-gradient(100deg, #6b4700 20%, #b57d00 45%, #8a5a00 60%, #6b4700 85%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+html.dark .gold-shine {
+  background-image: linear-gradient(100deg, #c98a12 20%, #fff6cf 45%, #ffc83d 60%, #c98a12 85%);
+  filter: drop-shadow(0 0 14px rgba(255, 200, 61, 0.55));
+}
+
+@keyframes shine {
+  to {
+    background-position: -250% 0;
+  }
+}
+
+/* Warm amber glassmorphism from ndex(4) */
+.glass-panel {
+  background: rgba(255, 252, 242, 0.68);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(160, 110, 0, 0.36);
+  border-top-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 30px rgba(120, 85, 0, 0.14),
+    0 0 18px rgba(255, 200, 61, 0.22);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(160, 110, 0, 0.65);
+  box-shadow:
+    0 14px 36px rgba(120, 85, 0, 0.22),
+    0 0 24px rgba(255, 200, 61, 0.35);
+}
+
+html.dark .glass-panel {
+  background: rgba(38, 28, 8, 0.48);
+  border: 1px solid rgba(255, 200, 61, 0.42);
+  border-top-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 0 18px rgba(255, 200, 61, 0.2),
+    0 0 44px rgba(212, 137, 26, 0.18),
+    inset 0 0 22px rgba(255, 200, 61, 0.08);
+}
+
+html.dark .glass-panel:hover {
+  border-color: #ffe08a;
+  box-shadow: 0 0 24px rgba(255, 224, 138, 0.42);
+}
+
+/* Pruned neural network SVG */
+.net {
+  display: block;
+  width: 100%;
+  padding: 12px;
+}
+
+.net line {
+  stroke-width: 1.6;
+}
+
+.net .on {
+  stroke: #a87400;
+  stroke-dasharray: 14 6;
+  animation: flow 1.2s linear infinite;
+}
+
+html.dark .net .on {
+  stroke: #ffc83d;
+  filter: drop-shadow(0 0 4px #ffc83d);
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.net .off {
+  stroke: rgba(70, 50, 0, 0.22);
+  stroke-dasharray: 3 6;
+}
+
+html.dark .net .off {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+
+.net circle {
+  fill: #fff8e6;
+  stroke: #8a5a00;
+  stroke-width: 3;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+html.dark .net circle {
+  fill: #0d0a05;
+  stroke: #ffe08a;
+  filter: drop-shadow(0 0 6px #ffe08a);
+}
+
+@keyframes pulse {
+  50% {
+    r: 12px;
+  }
+}
+
+/* Subtle film-grain noise overlay */
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
-/* Web glassmorphism approximation with light & dark support */
-.glass-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(244, 244, 245, 0.94));
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 20px 50px rgba(15, 23, 42, 0.08);
-}
-
-html.dark .glass-panel {
-  background: linear-gradient(145deg, rgba(18, 18, 22, 0.85), rgba(8, 8, 10, 0.94));
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 24px 60px rgba(0, 0, 0, 0.85);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .glass-panel {
-    background: #ffffff;
+    background: #fffcf2;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   html.dark .glass-panel {
-    background: #0a0a0c;
+    background: #1a1306;
   }
 }

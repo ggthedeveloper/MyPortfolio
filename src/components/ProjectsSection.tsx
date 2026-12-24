@@ -75,7 +75,7 @@ function AnimatedRagVisual() {
       className="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 font-mono text-xs"
       style={{
         background:
-          'radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.24), transparent 55%), radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.26), transparent 55%), #070b14',
+          'radial-gradient(circle at 20% 20%, rgba(255, 200, 61, 0.24), transparent 55%), radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.26), transparent 55%), #070b14',
       }}
     >
       {/* Subtle dot grid */}
@@ -90,13 +90,13 @@ function AnimatedRagVisual() {
 
       <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-2">
         <span className="flex items-center gap-1.5 font-semibold text-white">
-          <MagnifyingGlass size={14} className="text-emerald-400" />
+          <MagnifyingGlass size={14} className="text-amber-400" />
           <span>FTS5 + Vector RRF</span>
         </span>
         <button
           type="button"
           onClick={() => setQueryIdx((prev) => (prev === 0 ? 1 : 0))}
-          className="rounded-md border border-emerald-400/40 bg-emerald-400/20 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-400/35"
+          className="rounded-md border border-amber-400/40 bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 transition-colors hover:bg-amber-400/35"
         >
           Switch Query
         </button>
@@ -112,15 +112,15 @@ function AnimatedRagVisual() {
                 ? undefined
                 : {
                     borderColor: [
-                      'rgba(56,189,248,0.2)',
-                      'rgba(56,189,248,0.85)',
-                      'rgba(56,189,248,0.2)',
+                      'rgba(255,200,61,0.2)',
+                      'rgba(255,200,61,0.85)',
+                      'rgba(255,200,61,0.2)',
                     ],
                     y: [0, -2, 0],
                   }
             }
             transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.45 }}
-            className="flex-1 rounded-md border bg-black/55 px-1.5 py-1.5 text-center text-[9px] font-semibold text-emerald-100 backdrop-blur-sm"
+            className="flex-1 rounded-md border bg-black/55 px-1.5 py-1.5 text-center text-[9px] font-semibold text-amber-100 backdrop-blur-sm"
           >
             {stage}
           </motion.div>
@@ -128,7 +128,7 @@ function AnimatedRagVisual() {
       </div>
 
       <div className="relative z-10 rounded-lg border border-white/10 bg-black/60 p-2.5 backdrop-blur-sm">
-        <p className="truncate text-[11px] font-semibold text-emerald-300">&gt; {current.q}</p>
+        <p className="truncate text-[11px] font-semibold text-amber-300">&gt; {current.q}</p>
         <p className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-neutral-200">
           {current.ans}
         </p>
@@ -136,7 +136,7 @@ function AnimatedRagVisual() {
 
       <div className="relative z-10 flex items-center justify-between pt-1.5 text-[10px] text-neutral-300">
         <span>EN / HI / Hinglish PDF</span>
-        <span className="rounded bg-emerald-400/20 px-1.5 py-0.5 font-semibold text-emerald-300">
+        <span className="rounded bg-amber-400/20 px-1.5 py-0.5 font-semibold text-amber-300">
           {current.score}
         </span>
       </div>
@@ -154,7 +154,7 @@ function AnimatedSecurityVisual() {
       className="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 font-mono text-xs"
       style={{
         background:
-          'radial-gradient(circle at 50% 48%, rgba(14, 165, 233, 0.28), transparent 60%), radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.18), transparent 50%), #050912',
+          'radial-gradient(circle at 50% 48%, rgba(14, 165, 233, 0.28), transparent 60%), radial-gradient(circle at 15% 85%, rgba(255, 200, 61, 0.18), transparent 50%), #050912',
       }}
     >
       {/* Animated concentric sonar pulse */}
@@ -162,14 +162,14 @@ function AnimatedSecurityVisual() {
         <motion.div
           animate={{ scale: [0.85, 1.35, 0.85], opacity: [0.35, 0.1, 0.35] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/35"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber-400/35"
           aria-hidden="true"
         />
       )}
 
       <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-2">
         <span className="flex items-center gap-1.5 font-semibold text-white">
-          <ShieldCheck size={14} className="text-emerald-400" />
+          <ShieldCheck size={14} className="text-amber-400" />
           <span>Allowlist &amp; Voice Hub</span>
         </span>
         <button
@@ -192,7 +192,7 @@ function AnimatedSecurityVisual() {
               repeatType: 'reverse',
               delay: idx * 0.07,
             }}
-            className="w-1.5 rounded-full bg-gradient-to-t from-emerald-500 to-cyan-200 shadow-[0_0_10px_rgba(56,189,248,0.5)]"
+            className="w-1.5 rounded-full bg-gradient-to-t from-amber-500 to-cyan-200 shadow-[0_0_10px_rgba(255,200,61,0.5)]"
             style={{ height }}
           />
         ))}
@@ -201,7 +201,7 @@ function AnimatedSecurityVisual() {
       <div className="relative z-10 space-y-1 rounded-lg border border-white/10 bg-black/55 px-3 py-2 text-[11px] backdrop-blur-sm">
         <div className="flex items-center justify-between text-neutral-100">
           <span>tool: atomic_store_write</span>
-          <span className={verified ? 'font-semibold text-emerald-300' : 'font-semibold text-amber-300'}>
+          <span className={verified ? 'font-semibold text-amber-300' : 'font-semibold text-amber-300'}>
             {verified ? 'SHA256 OK' : 'BLOCKED'}
           </span>
         </div>
@@ -271,7 +271,7 @@ function AnimatedFloodGridVisual() {
                   : risk > 0.55
                   ? 'rgba(34, 211, 238, 0.85)'
                   : risk > 0.35
-                  ? 'rgba(52, 211, 153, 0.42)'
+                  ? 'rgba(255, 200, 61, 0.42)'
                   : 'rgba(255, 255, 255, 0.12)',
             }}
           />
@@ -299,27 +299,27 @@ function AnimatedRacingVisual() {
     >
       {/* Horizon glow */}
       <div
-        className="pointer-events-none absolute left-1/2 top-[44%] h-24 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/30 blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-[44%] h-24 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/30 blur-2xl"
         aria-hidden="true"
       />
 
       <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-2">
         <span className="flex items-center gap-1.5 font-semibold text-white">
-          <Gauge size={14} className="text-emerald-400" />
+          <Gauge size={14} className="text-amber-400" />
           <span>WebGL Chase Telemetry</span>
         </span>
-        <span className="rounded bg-emerald-400/20 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-300 tabular-nums">
+        <span className="rounded bg-amber-400/20 px-2 py-0.5 text-[10.5px] font-semibold text-amber-300 tabular-nums">
           248 KM/H · 60 FPS
         </span>
       </div>
 
       {/* Perspective Track & Speed Streaks */}
-      <div className="relative z-10 my-auto flex h-24 flex-col items-center justify-center overflow-hidden rounded-lg border border-emerald-400/25 bg-black/50">
+      <div className="relative z-10 my-auto flex h-24 flex-col items-center justify-center overflow-hidden rounded-lg border border-amber-400/25 bg-black/50">
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-full opacity-40"
           style={{
             background:
-              'repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(56,189,248,0.2) 22px, rgba(56,189,248,0.2) 23px)',
+              'repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(255,200,61,0.2) 22px, rgba(255,200,61,0.2) 23px)',
           }}
           aria-hidden="true"
         />
@@ -329,7 +329,7 @@ function AnimatedRacingVisual() {
               key={i}
               animate={reduce ? undefined : { x: [-36, 36], opacity: [0.3, 1, 0.3] }}
               transition={{ duration: 0.65, repeat: Infinity, ease: 'linear', delay: i * 0.08 }}
-              className="h-1.5 w-10 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-200 shadow-[0_0_12px_rgba(56,189,248,0.7)]"
+              className="h-1.5 w-10 rounded-full bg-gradient-to-r from-amber-400 to-cyan-200 shadow-[0_0_12px_rgba(255,200,61,0.7)]"
             />
           ))}
         </div>
@@ -337,7 +337,7 @@ function AnimatedRacingVisual() {
 
       <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-neutral-300">
         <span>Three.js Vehicle Physics</span>
-        <span className="font-semibold text-emerald-300">Vercel Live</span>
+        <span className="font-semibold text-amber-300">Vercel Live</span>
       </div>
     </div>
   );
@@ -362,7 +362,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
   return (
     <TiltCard className="h-full">
-      <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-neutral-200 bg-white transition-colors hover:border-emerald-600/40 dark:border-white/[0.08] dark:bg-neutral-900/50 dark:hover:border-emerald-400/40">
+      <SpotlightCard className="glass-panel flex h-full flex-col justify-between rounded-3xl">
         <article className="relative z-10 flex h-full flex-col justify-between">
         <div>
           {/* Real Original Screenshot OR Basic Animated Visual */}
@@ -386,7 +386,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
           <div className="p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="font-mono text-[11px] font-medium text-amber-700 dark:text-amber-400">
                 {project.badge}
               </span>
               <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-500">{project.category}</span>
@@ -408,7 +408,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 type="button"
                 onClick={() => setExpanded((prev) => !prev)}
                 aria-expanded={expanded}
-                className="mt-1.5 font-mono text-[11px] font-medium text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
+                className="mt-1.5 font-mono text-[11px] font-medium text-amber-700 transition-colors hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300"
               >
                 {expanded ? 'Show less' : 'Read more'}
               </button>
@@ -435,7 +435,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-emerald-600 transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-amber-600 transition-colors hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"
               >
                 <span>Live</span>
                 <ArrowUpRight size={14} weight="bold" />
@@ -470,7 +470,7 @@ export function ProjectsSection() {
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
               Selected Engineering
             </p>
             <h2 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-100 sm:text-4xl">
@@ -486,7 +486,7 @@ export function ProjectsSection() {
                 onClick={() => setFilter(cat)}
                 className={`rounded-full px-4 py-1.5 font-mono text-xs transition-colors ${
                   filter === cat
-                    ? 'bg-emerald-600 font-semibold text-white dark:bg-emerald-400 dark:text-neutral-950'
+                    ? 'bg-amber-600 font-semibold text-white dark:bg-amber-400 dark:text-neutral-950'
                     : 'border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-neutral-400 dark:hover:text-neutral-100'
                 }`}
               >
