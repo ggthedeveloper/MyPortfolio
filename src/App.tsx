@@ -58,7 +58,6 @@ export function App() {
       </div>
 
       <IntroLoader />
-      <div className="noise-overlay pointer-events-none fixed inset-0 z-30" aria-hidden="true" />
 
       {!reduce && (
         <motion.div

@@ -65,14 +65,15 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 
 .bg-orbs i {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.42;
+  opacity: 0.38;
   will-change: transform;
-  animation: drift 14s ease-in-out infinite alternate;
+  animation: drift 24s ease-in-out infinite alternate;
 }
 
 html.dark .bg-orbs i {
@@ -143,39 +144,39 @@ html.dark .gold-shine {
   }
 }
 
-/* Warm amber glassmorphism from ndex(4) */
+/* Warm amber glassmorphism (GPU-optimized) */
 .glass-panel {
-  background: rgba(255, 252, 242, 0.68);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: rgba(255, 252, 242, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(160, 110, 0, 0.36);
   border-top-color: rgba(255, 255, 255, 0.75);
   box-shadow:
-    0 10px 30px rgba(120, 85, 0, 0.14),
-    0 0 18px rgba(255, 200, 61, 0.22);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    0 10px 26px rgba(120, 85, 0, 0.12),
+    0 0 14px rgba(255, 200, 61, 0.18);
+  transform: translateZ(0);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .glass-panel:hover {
   border-color: rgba(160, 110, 0, 0.65);
   box-shadow:
-    0 14px 36px rgba(120, 85, 0, 0.22),
-    0 0 24px rgba(255, 200, 61, 0.35);
+    0 12px 30px rgba(120, 85, 0, 0.18),
+    0 0 20px rgba(255, 200, 61, 0.28);
 }
 
 html.dark .glass-panel {
-  background: rgba(38, 28, 8, 0.48);
-  border: 1px solid rgba(255, 200, 61, 0.42);
-  border-top-color: rgba(255, 255, 255, 0.35);
+  background: rgba(38, 28, 8, 0.64);
+  border: 1px solid rgba(255, 200, 61, 0.38);
+  border-top-color: rgba(255, 255, 255, 0.3);
   box-shadow:
-    0 0 18px rgba(255, 200, 61, 0.2),
-    0 0 44px rgba(212, 137, 26, 0.18),
-    inset 0 0 22px rgba(255, 200, 61, 0.08);
+    0 0 16px rgba(255, 200, 61, 0.16),
+    inset 0 0 18px rgba(255, 200, 61, 0.06);
 }
 
 html.dark .glass-panel:hover {
   border-color: #ffe08a;
-  box-shadow: 0 0 24px rgba(255, 224, 138, 0.42);
+  box-shadow: 0 0 22px rgba(255, 224, 138, 0.35);
 }
 
 /* Pruned neural network SVG */
@@ -197,7 +198,6 @@ html.dark .glass-panel:hover {
 
 html.dark .net .on {
   stroke: #ffc83d;
-  filter: drop-shadow(0 0 4px #ffc83d);
 }
 
 @keyframes flow {
@@ -225,18 +225,12 @@ html.dark .net .off {
 html.dark .net circle {
   fill: #0d0a05;
   stroke: #ffe08a;
-  filter: drop-shadow(0 0 6px #ffe08a);
 }
 
 @keyframes pulse {
   50% {
-    r: 12px;
+    opacity: 0.72;
   }
-}
-
-/* Subtle film-grain noise overlay */
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {

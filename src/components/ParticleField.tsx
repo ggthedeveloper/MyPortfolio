@@ -23,7 +23,7 @@ export function ParticleField() {
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
 
-    const count = Math.min(60, Math.max(28, Math.floor((width * height) / 22000)));
+    const count = Math.min(30, Math.max(16, Math.floor((width * height) / 42000)));
     const particles: Particle[] = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -56,8 +56,27 @@ export function ParticleField() {
     window.addEventListener('resize', onResize);
 
     let rafId = 0;
+    let isVisible = true;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const next = entry?.isIntersecting ?? true;
+        if (next && !isVisible) {
+          isVisible = true;
+          rafId = requestAnimationFrame(draw);
+        } else {
+          isVisible = next;
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(canvas);
 
     const draw = () => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
       rafId = requestAnimationFrame(draw);
       ctx.clearRect(0, 0, width, height);
 
@@ -72,11 +91,11 @@ export function ParticleField() {
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // Subtle mouse attraction/repulsion
         const mdx = mouse.x - p.x;
         const mdy = mouse.y - p.y;
-        const mDist = Math.hypot(mdx, mdy);
-        if (mDist < 170 && mDist > 1) {
+        const mDistSq = mdx * mdx + mdy * mdy;
+        if (mDistSq < 25600 && mDistSq > 1) {
+          const mDist = Math.sqrt(mDistSq);
           p.x += (mdx / mDist) * 0.35;
           p.y += (mdy / mDist) * 0.35;
         }
@@ -86,14 +105,14 @@ export function ParticleField() {
         ctx.fillStyle = nodeColor;
         ctx.fill();
 
-        // Connect nearby particles
+        // Connect nearby particles (squared distance avoids sqrt)
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
-            const alpha = (1 - dist / 130) * (isDark ? 0.22 : 0.16);
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 12100) {
+            const alpha = (1 - distSq / 12100) * (isDark ? 0.2 : 0.14);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -105,9 +124,8 @@ export function ParticleField() {
           }
         }
 
-        // Connect to cursor
-        if (mDist < 175) {
-          const alpha = (1 - mDist / 175) * (isDark ? 0.45 : 0.35);
+        if (mDistSq < 25600) {
+          const alpha = (1 - mDistSq / 25600) * (isDark ? 0.4 : 0.3);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
@@ -120,10 +138,19 @@ export function ParticleField() {
       }
     };
 
-    draw();
+    const onVisibility = () => {
+      if (!document.hidden && isVisible && !rafId) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    rafId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);
       window.removeEventListener('resize', onResize);

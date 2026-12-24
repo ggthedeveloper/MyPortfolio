@@ -1,5 +1,5 @@
-import { useEffect, useState, useRef, type ReactNode } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
+import { useEffect, useState, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
   Gauge,
@@ -12,46 +12,6 @@ import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { SpotlightCard } from './SpotlightCard';
 
 type CategoryFilter = 'All' | 'AI / ML' | 'Full-Stack' | '3D & Graphics';
-
-function TiltCard({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [3.5, -3.5]), {
-    stiffness: 200,
-    damping: 22,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-3.5, 3.5]), {
-    stiffness: 200,
-    damping: 22,
-  });
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduce || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 1000 }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function AnimatedRagVisual() {
   const [queryIdx, setQueryIdx] = useState(0);
@@ -361,7 +321,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   }, [expanded, project.summary]);
 
   return (
-    <TiltCard className="h-full">
+    <div className="h-full">
       <SpotlightCard className="glass-panel flex h-full flex-col justify-between rounded-3xl">
         <article className="relative z-10 flex h-full flex-col justify-between">
         <div>
@@ -372,6 +332,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 src={project.image}
                 alt={`${project.title} screenshot`}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
             ) : (
@@ -454,7 +415,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         </div>
         </article>
       </SpotlightCard>
-    </TiltCard>
+    </div>
   );
 }
 
