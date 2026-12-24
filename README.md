@@ -35,6 +35,13 @@
   <img src="docs/preview-telemetry.png" alt="Live GitHub and LeetCode Telemetry Preview" width="900" />
 </div>
 
+<br/>
+
+<div align="center">
+  <img src="assets/preview-lab.png" alt="CoFi Pruning and Hybrid RAG Simulations Preview" width="600" />
+  <img src="assets/preview-mobile.png" alt="Mobile Responsive Portfolio Preview" width="260" />
+</div>
+
 - **Timeline, Interactive Stack & Attached Certifications**: Scroll-driven vertical timeline, filterable Technical Stack (`All`, `Languages`, `AI & Deep Learning`, `Web & Backend`, `Data, Infra & Testing`) with glowing gold pills, and 4 verified Certifications (`#certifications`) with attached PDF/JPG previews and a lightbox modal.
 - **Command Palette**: Press `⌘K` / `Ctrl+K` to jump to sections, projects, or copy contact details.
 
