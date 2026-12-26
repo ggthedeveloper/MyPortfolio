@@ -51,6 +51,7 @@
 
 | Project | Domain | Stack | Links |
 |---|---|---|---|
+| **AgriSync** | AI / AgriTech | Python, React, SQLite, Gemini API, Open-Meteo, Pytest | [GitHub](https://github.com/ggthedeveloper/AgriSync) |
 | **TakeNotes** | AI / Productivity | Python, FastAPI, React 19, TypeScript, SQLite FTS5, NumPy | [GitHub](https://github.com/ggthedeveloper/TakeNotes) |
 | **TEJVION-AI** | AI / Local Assistant | TypeScript, React, Node.js, Express, Vite, Ollama, Vitest | [GitHub](https://github.com/ggthedeveloper/TEJVION-AI) |
 | **VarshaPurvanumanAI** | AI / Meteorology | Python, PyTorch, FastAPI, React 19, TypeScript, Docker | [Live](https://varsha-purvanuman-ai.vercel.app/) · [GitHub](https://github.com/ggthedeveloper/VarshaPurvanumanAI) |

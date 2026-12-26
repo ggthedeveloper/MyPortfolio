@@ -121,6 +121,20 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'agrisync',
+    title: 'AgriSync',
+    tagline: 'Verification-first digital agriculture platform with 10-language live AI & voice RAG',
+    category: 'AI / ML',
+    badge: 'PDF RAG · Voice AI · Open-Meteo',
+    summary:
+      'India-wide verification-first farming platform combining React, Python HTTP + SQLite persistence, Open-Meteo live district forecasts, and a 10-language AI & Live 1-on-1 voice assistant grounded in audited DPPQS IPM PDFs with page citations and chemical dosage safety guards.',
+    metrics: ['10-Language AI & Live Voice', 'Grounded DPPQS PDF-RAG', '25 Backend Tests Passing'],
+    stack: ['Python', 'React', 'SQLite', 'Gemini API', 'Open-Meteo', 'Pytest'],
+    githubUrl: 'https://github.com/ggthedeveloper/AgriSync',
+    image: asset('images/projects/agrisync-hero.png'),
+    featured: true,
+  },
+  {
     id: 'takenotes',
     title: 'TakeNotes',
     tagline: 'Local-first hybrid RAG study workspace with multilingual handwritten PDF exports',
@@ -323,6 +337,15 @@ export interface GitHubRepoSummary {
 }
 
 export const GITHUB_FALLBACK_REPOS: GitHubRepoSummary[] = [
+  {
+    name: 'AgriSync',
+    description: 'Verification-first digital agriculture platform with 10-language live AI & voice RAG.',
+    language: 'Python',
+    stargazers_count: 0,
+    html_url: 'https://github.com/ggthedeveloper/AgriSync',
+    homepage: null,
+    updated_at: '2026-12-26T18:00:00Z',
+  },
   {
     name: 'TEJVION-AI',
     description: 'Local-first AI assistant with voice, hand-gesture controls, and allowlisted tool execution.',
