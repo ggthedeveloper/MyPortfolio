@@ -163,6 +163,20 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
+    id: 'thumb-ai',
+    title: 'Thumb-AI',
+    tagline: 'Compute-aware training continuation intelligence & optimal stopping frontier for ML/LLMs',
+    category: 'AI / ML',
+    badge: 'Scaling Laws · TCV · Gemini Co-Pilot',
+    summary:
+      'Compute-aware training continuation intelligence engine for ML, DL, and LLM runs. Fits asymptotic neural scaling laws, segments training regimes via CUSUM change-point detection, compares counterfactual LR/stop strategies, and achieves 48.2% average compute saved across real Hugging Face and UCI logs.',
+    metrics: ['48.2% Avg Compute Saved', 'Asymptotic Scaling + TCV', 'CUSUM Regime Detection'],
+    stack: ['Python', 'NumPy', 'PyTorch', 'Hugging Face', 'Gemini API', 'Pytest'],
+    githubUrl: 'https://github.com/ggthedeveloper/Thumb-AI',
+    image: asset('images/projects/thumbai-hero.png'),
+    featured: true,
+  },
+  {
     id: 'varshapurvanuman',
     title: 'VarshaPurvanumanAI',
     tagline: 'Regime-aware ML post-processing of rainfall forecasts across 763 Indian districts',
@@ -354,6 +368,15 @@ export const GITHUB_FALLBACK_REPOS: GitHubRepoSummary[] = [
     html_url: 'https://github.com/ggthedeveloper/TEJVION-AI',
     homepage: null,
     updated_at: '2026-12-11T15:00:00Z',
+  },
+  {
+    name: 'Thumb-AI',
+    description: 'Compute-aware training continuation intelligence for ML, DL & LLM runs.',
+    language: 'Python',
+    stargazers_count: 0,
+    html_url: 'https://github.com/ggthedeveloper/Thumb-AI',
+    homepage: null,
+    updated_at: '2026-12-25T02:45:00Z',
   },
   {
     name: 'TakeNotes',

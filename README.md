@@ -54,6 +54,7 @@
 | **AgriSync** | AI / AgriTech | Python, React, SQLite, Gemini API, Open-Meteo, Pytest | [GitHub](https://github.com/ggthedeveloper/AgriSync) |
 | **TakeNotes** | AI / Productivity | Python, FastAPI, React 19, TypeScript, SQLite FTS5, NumPy | [GitHub](https://github.com/ggthedeveloper/TakeNotes) |
 | **TEJVION-AI** | AI / Local Assistant | TypeScript, React, Node.js, Express, Vite, Ollama, Vitest | [GitHub](https://github.com/ggthedeveloper/TEJVION-AI) |
+| **Thumb-AI** | AI / ML Compute | Python, NumPy, PyTorch, Hugging Face, Gemini API, Pytest | [GitHub](https://github.com/ggthedeveloper/Thumb-AI) |
 | **VarshaPurvanumanAI** | AI / Meteorology | Python, PyTorch, FastAPI, React 19, TypeScript, Docker | [Live](https://varsha-purvanuman-ai.vercel.app/) · [GitHub](https://github.com/ggthedeveloper/VarshaPurvanumanAI) |
 | **DrainSenseAI** | Geospatial ML | Python, XGBoost, TreeSHAP, FastAPI, Next.js, Docker | [GitHub](https://github.com/ggthedeveloper/DrainSenseAI) |
 | **RailSamanvayAI** | Optimization / Systems | Python, FastAPI, React, Docker | [Live](https://rail-samanvay-ai.vercel.app/) · [GitHub](https://github.com/ggthedeveloper/RailSamanvayAI) |
