@@ -131,7 +131,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ['10-Language AI & Live Voice', 'Grounded DPPQS PDF-RAG', '25 Backend Tests Passing'],
     stack: ['Python', 'React', 'SQLite', 'Gemini API', 'Open-Meteo', 'Pytest'],
     githubUrl: 'https://github.com/ggthedeveloper/AgriSync',
-    image: asset('images/projects/agrisync-hero.png'),
+    image: asset('images/projects/agrisync-landing.png'),
     featured: true,
   },
   {
