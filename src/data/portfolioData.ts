@@ -236,6 +236,21 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
   },
   {
+    id: 'yatra-app',
+    title: 'YatraApp',
+    tagline: 'AI/ML trip planner across India with 0/1 Knapsack, 2-Opt TSP & live ride/stay links',
+    category: 'Full-Stack',
+    badge: '0/1 Knapsack · 2-Opt TSP · Live',
+    summary:
+      'Smart India trip planner combining 0/1 Knapsack DP, 2-Opt TSP route optimization, GradientBoosting crowd predictions, and Gemini travel concierge with direct Ola, Uber, Namma Yatri, Zomato, Swiggy, and hotel booking flows.',
+    metrics: ['0/1 Knapsack + 2-Opt TSP', '60+ Indian Attractions', 'Live Ride & Stay Links'],
+    stack: ['Python', 'JavaScript', 'Google Maps API', 'Scikit-Learn', 'Gemini API', 'HTML/CSS'],
+    githubUrl: 'https://github.com/ggthedeveloper/YatraApp-Trip-Planner',
+    demoUrl: 'https://ggthedeveloper.github.io/YatraApp-Trip-Planner/',
+    image: asset('images/projects/yatra-landing-dark.png'),
+    featured: false,
+  },
+  {
     id: 'space-shooter-3d',
     title: 'Space-Shooter-3D',
     tagline: '60-FPS WebGL arcade space combat with procedural asteroids & custom shaders',
