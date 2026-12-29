@@ -202,7 +202,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ['810 Grid Cells (500 m)', 'Calibrated XGBoost + SHAP', '18 Automated Tests'],
     stack: ['Python', 'XGBoost', 'TreeSHAP', 'FastAPI', 'Next.js', 'TypeScript', 'Docker'],
     githubUrl: 'https://github.com/ggthedeveloper/DrainSenseAI',
-    image: asset('images/projects/drainsense-hero.png'),
+    image: asset('images/projects/drainsense-landing-dark.png'),
     featured: true,
   },
   {
