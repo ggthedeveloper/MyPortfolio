@@ -145,7 +145,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ['Hybrid FTS5 + Vector RRF', 'Strict Citation Guardrails', 'EN / HI / Hinglish Exports'],
     stack: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'SQLite FTS5', 'NumPy'],
     githubUrl: 'https://github.com/ggthedeveloper/TakeNotes',
-    image: asset('images/projects/takenotes-hero.png'),
+    image: asset('images/projects/takenotes-landing-dark.png'),
     featured: true,
   },
   {
